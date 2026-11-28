@@ -1,1 +1,1 @@
-{"name":"greenwick-votes","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js","check":"node --check app.js && node --check core.js"}}
+{"name":"greenwick-votes","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js","check":"node --check app.js && node --check core.js && node --check upgrade.js && node --check reports.js && node --check report-core.js && node --check sim-core.js && node --check public.js && node --check publishing.js"}}
