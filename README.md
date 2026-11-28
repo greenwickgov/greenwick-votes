@@ -8,9 +8,9 @@ GitHub Pages election desk with a private encrypted count workspace, a separate 
 ## Count workflow
 
 1. Create or unlock the private workspace with your own passphrase (minimum 12 characters). Existing version 1 workspaces and backups remain compatible.
-2. In Workspace, set the election title/date and party names, codes, colours, leaders and optional coalition groups. Party configuration belongs to the selected election, so another election's setup does not overwrite it.
-3. Choose a chamber and an electorate in the quick-entry control, or select it on the map, and enter cumulative candidate totals. Record final two-candidate totals separately if available. A declaration requires an explicit candidate and source/reference.
-4. Party definitions and the electorate name lock after real count entry or publishing. To correct setup explicitly, use **Workspace → Unlock election setup**. Candidate party assignments remain part of count entry. Majority lines always use the fixed chamber size and cannot be dragged or overridden.
+2. In Settings, set the election title/date and party names, codes, colours, leaders and optional coalition groups. Party configuration belongs to the selected election, so another election's setup does not overwrite it.
+3. Choose a chamber and electorate in the quick-entry control, or select it on the map. Add a configured party to that seat, then drag its vote slider or type an exact cumulative total. A party label can be used until the candidate name is known. Counted ballots automatically total formal plus informal votes unless you switch that option off. The polling-centre slider records centres reported against the total configured for the seat. Record final two-candidate totals separately if available. Click **Declare winner** on the chosen tally to select and save the declaration immediately. An **Operator declaration** reference is recorded if you leave the optional reference blank. Existing final-preference checks still reject a contradictory or tied declared outcome. Use **Reopen count** to withdraw a declaration with its revision history retained. **Save & next seat** records the count and opens the following electorate.
+4. Election title/date and the electorate name lock after real count entry or publishing. Parties remain editable in Settings throughout counting. To correct setup explicitly, use **Settings → Unlock election setup**. Candidate party assignments remain part of count entry. Majority lines always use the fixed chamber size and cannot be dragged or overridden.
 5. The private preview uses the same layout as the public page. It includes party cards, striped leads vs solid declared seats, primary/2CP map modes, electorate details, a race carousel, count history, popular vote, followed races and close contests.
 6. Choose **Publish results** when the recorded count is ready to share. The public page receives only published snapshots. Simulations and draft changes do not appear there.
 
@@ -80,6 +80,10 @@ npm test
 
 Automated checks cover counting, ties, invalid totals, encryption and tampering, exact seat totals, immutable published majority lines, per-election party migration, private-field filtering, publication archive merging, mocked authenticated GitHub writes, wrong-account rejection, incomplete polling-centre reporting, reproducible simulations, missing baselines and isolation from recorded counts. The authenticated write path is tested with mocked GitHub responses, not an end-to-end write using an owner's token.
 
-Browser QA covers migration/unlock of an existing workspace, private/public rendering, maps and candidate details, primary/2CP switching, followed races, party setup locks and explicit unlocks, polling-centre entry, simulation runs and private scenario saves, and the publication preflight. Non-empty public sample counts were confined to the local QA fixture and were not committed or published.
+Browser QA covers migration/unlock of an existing workspace, private/public rendering, maps and candidate details, primary/2CP switching, followed races, editable Settings parties and election-title setup locks, polling-centre entry, simulation runs and private scenario saves, and the publication preflight. Non-empty public sample counts were confined to the local QA fixture and were not committed or published.
 
 GitHub Pages serves the main branch root. `.nojekyll` disables Jekyll. Static public data lives in `data/results.json`; do not ship local test fixtures into that file.
+
+### Reporting update
+
+The Settings party form is always available, including for elections already being counted. Parties are scoped to the selected election. Adding one does not alter existing votes and does not add a zero-vote candidate to every seat; use its party button in each relevant seat. Sliders record integer vote totals and never generate counts or declarations automatically. The public page still receives only explicit publications.
